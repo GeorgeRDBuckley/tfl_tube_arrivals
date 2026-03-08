@@ -3,41 +3,12 @@ require "rails_helper"
 RSpec.describe TflService do
   describe ".arrivals" do
     it "return arrivals" do
-      stub_request(:get, "https://api.tfl.gov.uk/StopPoint/station_id/Arrivals").to_return(status: 200, body: [
-        {
-          "id": "string",
-          "operationType": 0,
-          "vehicleId": "string",
-          "naptanId": "string",
-          "stationName": "string",
-          "lineId": "string",
-          "lineName": "string",
-          "platformName": "string",
-          "direction": "string",
-          "bearing": "string",
-          "destinationNaptanId": "string",
-          "destinationName": "string",
-          "timestamp": "string",
-          "timeToStation": 0,
-          "currentLocation": "string",
-          "towards": "string",
-          "expectedArrival": "string",
-          "timeToLive": "string",
-          "modeName": "string",
-          "timing": {
-            "countdownServerAdjustment": "string",
-            "source": "string",
-            "insert": "string",
-            "read": "string",
-            "sent": "string",
-            "received": "string"
-          }
-        }
-      ].to_json)
+      stub_request(:get, "https://api.tfl.gov.uk/StopPoint/station_id/Arrivals").to_return(status: 200, body: file_fixture("arrivals.json").read)
       arrivals = TflService.arrivals(station_id: "station_id")
 
       expect(arrivals).to be_an(Array)
-      expect(arrivals.length).to eq(1)
+      expect(arrivals.length).to eq(5)
+      expect(arrivals.first).to be_an(Arrival)
     end
 
     it "returns empty when no arrivals" do
@@ -52,7 +23,7 @@ RSpec.describe TflService do
       stub_request(:get, "https://api.tfl.gov.uk/StopPoint/non_existant_station_id/Arrivals").to_return(status: 404, body: "Not Found")
       expect {
         TflService.arrivals(station_id: "non_existant_station_id")
-      }.to raise_error(TflService::StationNotFoundError)
+      }.to raise_error(TflClient::NotFound)
     end
 
     it "raises ApiError when API errors" do
@@ -60,7 +31,7 @@ RSpec.describe TflService do
 
       expect {
         TflService.arrivals(station_id: "station_id")
-      }.to raise_error(TflService::ApiError)
+      }.to raise_error(TflClient::ApiError)
     end
   end
 end
