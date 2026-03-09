@@ -1,5 +1,8 @@
 class ArrivalsController < ApplicationController
   def index
-    @arrivals = TflService.arrivals(station_id: params[:station_id])
+    station_id = "940GZZLUGPS"
+    @station = TflService.station(station_id: station_id)
+    @arrivals = TflService.arrivals(station_id: station_id)
+    @platforms = @arrivals&.keys
   end
 end

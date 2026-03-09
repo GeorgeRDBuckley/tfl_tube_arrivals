@@ -1,3 +1,45 @@
-Arrivals
+<h1 class="govuk-heading-xl"><%= @station.name %></h1>
 
-<%= @arrivals.inspect %>
+<% if @platforms.any? %>
+  <div class="govuk-tabs" data-module="govuk-tabs">
+    <ul class="govuk-tabs__list">
+      <% @platforms.each_with_index do |platform, idx| %>
+
+      <li class="govuk-tabs__list-item <%= "govuk-tabs__list-item--selected" unless idx == 0 %>">
+        <a class="govuk-tabs__tab" href="#<%= tab_id(platform) %>">
+          <%= platform %>
+        </a>
+      </li>
+      <% end %>
+    </ul>
+    <% @platforms.each_with_index do |platform, idx| %>
+      <div class="govuk-tabs__panel <%= "govuk-tabs__panel--hidden" unless idx == 0 %>" id="<%= tab_id(platform) %>">
+        <h2 class="govuk-heading-l"><%= platform %></h2>
+        <table class="govuk-table">
+          <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Time to station</th>
+            <th scope="col" class="govuk-table__header">Arrival Time</th>
+            <th scope="col" class="govuk-table__header">Line</th>
+            <th scope="col" class="govuk-table__header">Destination</th>
+            <th scope="col" class="govuk-table__header">Current location</th>
+          </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+          <% @arrivals[platform].each do |arrival| %>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><%= arrival.display_time %></td>
+            <td class="govuk-table__cell"><%= arrival.arrival_time %></td>
+            <td class="govuk-table__cell"><%= arrival.line_name %></td>
+            <td class="govuk-table__cell"><%= arrival.destination_name %></td>
+            <td class="govuk-table__cell"><%= arrival.current_location %></td>
+          </tr>
+          <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p class="govuk-body-l">There are no arrivals at this station right now.</p>
+<% end %>

@@ -10,8 +10,5 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  root to: redirect("/stations/940GZZLUGPS/arrivals")
-  resources :stations, only: [] do
-    resources :arrivals, only: :index
-  end
+  root to: "arrivals#index"
 end
