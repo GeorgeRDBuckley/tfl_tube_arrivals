@@ -1,24 +1,19 @@
-# README
+# TfL Arrivals
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Prerequisites
 
-Things you may want to cover:
+- Ruby 3.4.3
+- SQLite
 
-* Ruby version
+## Getting Started
 
-* System dependencies
+1. Clone repository
+2. Start the development server
+   ```
+   bin/dev
+   ```
+3. Visit ``http://localhost:3000`` to view
 
-* Configuration
+## Testing
 
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+Run ``bundle exec rspec`` to run the tests
