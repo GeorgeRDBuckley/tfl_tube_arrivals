@@ -1,5 +1,5 @@
-require 'net/http'
-require 'ostruct'
+require "net/http"
+require "ostruct"
 
 class TflService
   def self.arrivals(station_id:)
